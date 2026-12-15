@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WANDERING SPOTS: every wrong click moves one unfound difference to a new hiding spot. 120 scenes, 1,800 differences, 12 themes, 6 modes, 30 campaign stages</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="banner">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">◎⇄◎</div>
+    <div>
+      <h1>WANDERING SPOTS</h1>
+      <p class="rule">Every wrong click moves one unfound difference to a new hiding spot.</p>
+    </div>
+  </div>
+  <div class="counts" id="counts" aria-label="Game contents"></div>
+</header>
+
+<section id="hud" aria-label="Round status">
+  <div class="hud-cell wide"><span class="hud-label" id="hud-mode">Campaign</span><strong id="hud-scene">—</strong></div>
+  <div class="hud-cell"><span class="hud-label">Found</span><strong id="hud-found">0/8</strong></div>
+  <div class="hud-cell remaining"><span class="hud-label">Remaining</span><strong id="hud-remaining">8</strong></div>
+  <div class="hud-cell"><span class="hud-label">Time</span><strong id="hud-time">4:00</strong></div>
+  <div class="hud-cell"><span class="hud-label">Lives</span><strong id="hud-lives">♥♥♥</strong></div>
+  <div class="hud-cell"><span class="hud-label">Combo</span><strong id="hud-combo">×1</strong></div>
+  <div class="hud-cell"><span class="hud-label">Score</span><strong id="hud-score">0</strong></div>
+  <button id="btn-hint" class="hud-btn" title="Hint (H)">💡 Hint <span id="hint-count">3</span></button>
+  <button id="btn-pause" class="hud-btn" title="Pause (Esc)">❚❚</button>
+</section>
+
+<main id="stage">
+  <figure class="panel-wrap">
+    <canvas id="panel-a" width="612" height="408" aria-label="Original scene. Click a difference."></canvas>
+    <figcaption>ORIGINAL</figcaption>
+  </figure>
+  <div id="vs" aria-hidden="true">⇄</div>
+  <figure class="panel-wrap">
+    <canvas id="panel-b" width="612" height="408" aria-label="Twin scene with differences. Click a difference."></canvas>
+    <figcaption class="twin">TWIN — spot the differences!</figcaption>
+  </figure>
+  <div id="overlay" hidden></div>
+</main>
+
+<footer id="controls">
+  <p id="message" role="status">Click a spot that differs between the two scenes. Careful: a wrong click makes one difference wander!</p>
+  <nav>
+    <button id="btn-modes">6 Modes</button>
+    <button id="btn-scenes">120 Scenes</button>
+    <button id="btn-how">How to Play</button>
+    <label class="diff-label">Difficulty
+      <select id="sel-difficulty">
+        <option value="easy">Easy · 5</option>
+        <option value="normal" selected>Normal · 8</option>
+        <option value="hard">Hard · 10</option>
+        <option value="expert">Expert · 12</option>
+      </select>
+    </label>
+    <button id="btn-new" class="primary">New Scene ↻</button>
+  </nav>
+</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
